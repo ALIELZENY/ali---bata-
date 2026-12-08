@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أجمل إنسانة ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2b091c, #12040d 70%);
+      color: #fff;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(-110vh) scale(1.3) rotate(25deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    #lock-screen h1 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: #ff8fa3;
+    }
+
+    #lock-screen p {
+      color: #f3c6d0;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 143, 163, 0.4);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1.1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      transition: 0.3s;
+    }
+
+    .pass-input:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 15px rgba(255, 77, 109, 0.35);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    .error-msg {
+      color: #ff758f;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    #main-content {
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ff8fa3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #f8d7de;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .counter-label {
+      font-size: 0.9rem;
+      color: #ffb3c1;
+      margin-bottom: 12px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .time-box {
+      background: rgba(255, 77, 109, 0.14);
+      border: 1px solid rgba(255, 143, 163, 0.25);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .time-box small {
+      font-size: 0.78rem;
+      color: #ffb3c1;
+    }
+
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .love-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .love-btn:hover {
+      background: rgba(255, 77, 109, 0.35);
+      border-color: #ff758f;
+      transform: translateY(-2px);
+    }
+
+    .message-box {
+      min-height: 95px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px dashed rgba(255, 143, 163, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe5ec;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      transition: 0.3s;
+    }
+
+    .music-controls {
+      display: none;
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      gap: 8px;
+    }
+
+    .music-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <audio id="bg-music" preload="auto"></audio>
+
+  <div class="music-controls" id="music-controls">
+    <button class="music-toggle" id="music-btn" title="تشغيل/إيقاف الصوت">🔊</button>
+    <button class="music-toggle" onclick="nextSong()" title="الأغنية اللي بعدها">⏭️</button>
+  </div>
+
+  <div class="card" id="main-card">
+    <div id="lock-screen">
+      <h1>مكان خاص ليكي إنتي وبس ❤️</h1>
+      <p>اكتبي تاريخ ميلادك عشان تفتحي المفاجأة</p>
+      <input type="text" id="password-input" class="pass-input" placeholder="" />
+      <button class="btn-primary" onclick="checkPassword()">دخول ✨</button>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+
+    <div id="main-content">
+      <div class="title" id="her-title"></div>
+      <div class="subtitle">وجودك في حياتي هو أحلى حاجة حصلتلي</div>
+
+      <div class="counter-label">عدّى على أول يوم اتكلمنا فيه:</div>
+      <div class="counter-grid">
+        <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+      </div>
+
+      <div class="buttons-grid">
+        <button class="love-btn" onclick="showMessage('miss')">لما تفتقديني 💭</button>
+        <button class="love-btn" onclick="showMessage('sad')">لو زعلانة مني 🥺</button>
+        <button class="love-btn" onclick="showMessage('love')">بحبك قد إيه؟ ❤️</button>
+        <button class="love-btn" onclick="showMessage('random')">رسالة ليكي دلوقتي ✨</button>
+      </div>
+
+      <div class="message-box" id="message-box">
+        دوسي على أي زرار فوق وشوفي الكلام اللي طالع من قلبي ليكي 💖
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // عدّل بياناتكم وأسماء الأغاني هنا براحتك
+    // ==========================================
+    const CONFIG = {
+      password: "19/08/2007",
+      herName: "😍 يا اجمل ما رأت عيني",
+      firstTalkDate: "2025-08-15T20:00:00", // غيّر 15 باليوم اللي اتكلمتوا فيه في شهر 8
+      songs: ["song1.mp3", "song2.mp3", "song3.mp3"] // أسماء ملفات الأغاني في الفولدر
+    };
+
+    const MESSAGES = {
+      miss: [
+        "حتى وإحنا بعيد عن بعض، إنتي في بالي في كل لحظة ومبتغيبيش عن تفكيري ثانية واحدة ❤️",
+        "لو وحشتك دلوقتي افتكري إني مستني اللحظة اللي أشوفك فيها وأسمع صوتك بفارغ الصبر 💕"
+      ],
+      sad: [
+        "حقك عليا لو زعلتك في يوم، ضحكتك عندي بالدنيا ومقدرش أشوفك مضايقة لحظة واحدة 🥺❤️",
+        "إنتي أغلى من أي زعل وأهم من أي حاجة، ومفيش حاجة في الدنيا تستاهل تكشيرتك دي 🌹"
+      ],
+      love: [
+        "بحبك أكتر من الكلام اللي بيتقال وأكتر بكتير مما تتخيلي، إنتي بيتي وأماني وفرحتي 💖",
+        "لو هختار تاني من الأول، هختارك إنتي في كل مرة من غير ما أفكر لحظة ✨"
+      ],
+      random: [
+        "عايزك دايماً واثقة إنك أجمل وأحن إنسانة شافتها عيني، ربنا يخليكي ليا العمر كله ❤️",
+        "كل يوم بيعدي وإنتي جنبي بتأكد إني محظوظ بيكي أكتر من اليوم اللي قبله 🥰",
+        "وجودك بيخلي أي يوم عادي يبقى يوم مميز وليه طعم تاني 🌸"
+      ]
+    };
+
+    document.getElementById("her-title").textContent = `كل ثانية وإنتي معايا ${CONFIG.herName} ❤️`;
+
+    document.getElementById("password-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    function checkPassword() {
+      const input = document.getElementById("password-input").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+      const card = document.getElementById("main-card");
+
+      if (input === CONFIG.password) {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+        document.getElementById("music-controls").style.display = "flex";
+        startMusic();
+        startCounter();
+      } else {
+        errorMsg.textContent = "التاريخ غلط يا قمر، جربي تاني 😉";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+      }
+    }
+
+    const audio = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    let currentSongIndex = 0;
+    let isPlaying = false;
+
+    function playSong(index) {
+      currentSongIndex = index % CONFIG.songs.length;
+      audio.src = CONFIG.songs[currentSongIndex];
+      audio.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "🔊";
+      }).catch(() => {
+        musicBtn.textContent = "🔇";
+      });
+    }
+
+    function startMusic() {
+      playSong(0);
+    }
+
+    function nextSong() {
+      playSong(currentSongIndex + 1);
+    }
+
+    audio.addEventListener("ended", nextSong);
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.textContent = "🔇";
+      } else {
+        audio.play();
+        musicBtn.textContent = "🔊";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    function startCounter() {
+      const startDate = new Date(CONFIG.firstTalkDate).getTime();
+
+      function update() {
+        const now = Date.now();
+        const diff = Math.max(0, now - startDate);
+
+        document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    function showMessage(type) {
+      const list = MESSAGES[type];
+      const randomMsg = list[Math.floor(Math.random() * list.length)];
+      const box = document.getElementById("message-box");
+
+      box.style.opacity = 0;
+      setTimeout(() => {
+        box.textContent = randomMsg;
+        box.style.opacity = 1;
+      }, 180);
+    }
+
+    function createHeart() {
+      const container = document.getElementById("hearts-container");
+      const heart = document.createElement("div");
+      const icons = ["❤️", "💖", "💕", "💗", "✨"];
+
+      heart.className = "heart";
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 18 + 14) + "px";
+      heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+</body>
+</html>
