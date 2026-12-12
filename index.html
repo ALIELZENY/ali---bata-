@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى أجمل إنسانة ❤️</title>
+  <title>مكاننا الخاص ❤️</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -36,13 +36,13 @@
       position: absolute;
       bottom: -40px;
       animation: floatUp linear forwards;
-      opacity: 0.8;
+      opacity: 0.85;
       user-select: none;
     }
 
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.85; }
+      15% { opacity: 0.9; }
       100% { transform: translateY(-110vh) scale(1.3) rotate(25deg); opacity: 0; }
     }
 
@@ -50,17 +50,18 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: rgba(255, 255, 255, 0.07);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 182, 193, 0.25);
       border-radius: 24px;
-      padding: 32px 24px;
+      padding: 30px 22px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
+    /* شاشة الدخول */
     #lock-screen h1 {
       font-size: 1.7rem;
       margin-bottom: 10px;
@@ -128,6 +129,7 @@
       75% { transform: translateX(-6px); }
     }
 
+    /* المحتوى الرئيسي */
     #main-content {
       display: none;
       animation: fadeIn 0.8s ease;
@@ -139,7 +141,7 @@
     }
 
     .title {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: #ff8fa3;
       margin-bottom: 6px;
@@ -148,32 +150,32 @@
     .subtitle {
       color: #f8d7de;
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .counter-label {
       font-size: 0.9rem;
       color: #ffb3c1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 26px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
     .time-box {
       background: rgba(255, 77, 109, 0.14);
       border: 1px solid rgba(255, 143, 163, 0.25);
       border-radius: 16px;
-      padding: 12px 6px;
+      padding: 10px 4px;
     }
 
     .time-box span {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: #fff;
     }
@@ -183,11 +185,110 @@
       color: #ffb3c1;
     }
 
+    /* تحدي التكبيس */
+    .battle-box {
+      background: rgba(255, 77, 109, 0.12);
+      border: 1px solid rgba(255, 143, 163, 0.3);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 22px;
+    }
+
+    .battle-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffccd5;
+      margin-bottom: 4px;
+    }
+
+    .winner-badge {
+      font-size: 0.88rem;
+      color: #ffd166;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 14px;
+    }
+
+    .progress-her {
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d6d, #ff8fa3);
+      transition: width 0.3s ease;
+      width: 50%;
+    }
+
+    .progress-him {
+      height: 100%;
+      background: linear-gradient(90deg, #4cc9f0, #4361ee);
+      transition: width 0.3s ease;
+      width: 50%;
+    }
+
+    .tap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tap-card {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 182, 193, 0.2);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .tap-card .score-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 4px 0 8px;
+    }
+
+    .tap-btn {
+      width: 100%;
+      padding: 10px 6px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tap-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .tap-btn.her-btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+    }
+
+    .tap-btn.him-btn {
+      background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    }
+
+    .tap-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* زراير الكلام الجاهز ليها */
     .buttons-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .love-btn {
@@ -209,18 +310,102 @@
     }
 
     .message-box {
-      min-height: 95px;
+      min-height: 85px;
       background: rgba(0, 0, 0, 0.3);
       border: 1px dashed rgba(255, 143, 163, 0.4);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffe5ec;
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1.7;
+      margin-bottom: 18px;
       transition: 0.3s;
+    }
+
+    /* صندوق الرسايل المتبادلة */
+    .section-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 182, 193, 0.22);
+      text-align: right;
+    }
+
+    .section-heading {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffb3c1;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .inbox-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .inbox-item {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 182, 193, 0.22);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .inbox-item p {
+      color: #fff;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 4px;
+      word-wrap: break-word;
+    }
+
+    .inbox-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: #ffb3c1;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: #ff758f;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .reply-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 143, 163, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      resize: none;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .reply-input:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 12px rgba(255, 77, 109, 0.3);
+    }
+
+    .send-status {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #ffd166;
+      margin-top: 8px;
+      min-height: 20px;
     }
 
     .music-controls {
@@ -257,17 +442,19 @@
   </div>
 
   <div class="card" id="main-card">
+    <!-- 1. شاشة الدخول -->
     <div id="lock-screen">
-      <h1>مكان خاص ليكي إنتي وبس ❤️</h1>
-      <p>اكتبي تاريخ ميلادك عشان تفتحي المفاجأة</p>
+      <h1>مكاننا الخاص ❤️</h1>
+      <p>  كلمة السر اي 😁😉    </p>
       <input type="text" id="password-input" class="pass-input" placeholder="" />
       <button class="btn-primary" onclick="checkPassword()">دخول ✨</button>
       <div class="error-msg" id="error-msg"></div>
     </div>
 
+    <!-- 2. الصفحة المشتركة -->
     <div id="main-content">
-      <div class="title" id="her-title"></div>
-      <div class="subtitle">وجودك في حياتي هو أحلى حاجة حصلتلي</div>
+      <div class="title" id="page-title"></div>
+      <div class="subtitle" id="page-subtitle"></div>
 
       <div class="counter-label">عدّى على أول يوم اتكلمنا فيه:</div>
       <div class="counter-grid">
@@ -277,28 +464,70 @@
         <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
       </div>
 
-      <div class="buttons-grid">
-        <button class="love-btn" onclick="showMessage('miss')">لما تفتقديني 💭</button>
-        <button class="love-btn" onclick="showMessage('sad')">لو زعلانة مني 🥺</button>
-        <button class="love-btn" onclick="showMessage('love')">بحبك قد إيه؟ ❤️</button>
-        <button class="love-btn" onclick="showMessage('random')">رسالة ليكي دلوقتي ✨</button>
+      <!-- تحدي التكبيس -->
+      <div class="battle-box">
+        <div class="battle-title">عععععع </div>
+        <div class="winner-badge" id="winner-badge">يلا نشوف مين هيكسب 👑</div>
+
+        <div class="progress-track">
+          <div class="progress-her" id="bar-her"></div>
+          <div class="progress-him" id="bar-him"></div>
+        </div>
+
+        <div class="tap-grid">
+          <div class="tap-card">
+            <div style="font-size:0.85rem; color:#ffccd5;">سكورها هي 💖</div>
+            <div class="score-num" id="score-her">0</div>
+            <button class="tap-btn her-btn" id="btn-tap-her" onclick="tapLove('her')">اضغطي هنا هنا ❤️👆</button>
+          </div>
+          <div class="tap-card">
+            <div style="font-size:0.85rem; color:#bde0fe;">سكورك إنت 💙</div>
+            <div class="score-num" id="score-him">0</div>
+            <button class="tap-btn him-btn" id="btn-tap-him" onclick="tapLove('him')">اضغط هنا 💙👆</button>
+          </div>
+        </div>
       </div>
 
-      <div class="message-box" id="message-box">
-        دوسي على أي زرار فوق وشوفي الكلام اللي طالع من قلبي ليكي 💖
+      <!-- زراير الكلام الجاهز ليها -->
+      <div id="her-preset-section">
+        <div class="buttons-grid">
+          <button class="love-btn" onclick="showMessage('miss')">لما تفتقديني 💭</button>
+          <button class="love-btn" onclick="showMessage('sad')">لو زعلانة مني 🥺</button>
+          <button class="love-btn" onclick="showMessage('love')">بحبك قد إيه؟ ❤️</button>
+          <button class="love-btn" onclick="showMessage('random')">رسالة ليكي دلوقتي ✨</button>
+        </div>
+        <div class="message-box" id="message-box">
+          دوسي على أي زرار فوق وشوفي الكلام اللي طالع من قلبي ليكي 💖
+        </div>
+      </div>
+
+      <!-- الرسايل المستلمة -->
+      <div class="section-box">
+        <div class="section-heading" id="inbox-heading">رسايل من القلب 💌</div>
+        <div class="inbox-list" id="inbox-list">
+          <div style="text-align:center; color:#ffb3c1; font-size:0.9rem;">لسه مفيش رسايل مكتوبة هنا 💌</div>
+        </div>
+      </div>
+
+      <!-- كتابة رسالة -->
+      <div class="section-box">
+        <div class="section-heading" id="write-heading">اكتب رسالة ✍️</div>
+        <textarea id="reply-input" class="reply-input" rows="2" placeholder="اكتب كلام حلو من قلبك..."></textarea>
+        <button class="btn-primary" id="send-btn" onclick="sendCustomMessage()">إرسال 💌</button>
+        <div class="send-status" id="send-status"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // عدّل بياناتكم وأسماء الأغاني هنا براحتك
-    // ==========================================
     const CONFIG = {
-      password: "19/08/2007",
+      herPassword: "19/08/2007",
+      myPassword: "20/05/2007",
       herName: "😍 يا اجمل ما رأت عيني",
-      firstTalkDate: "2025-08-15T20:00:00", // غيّر 15 باليوم اللي اتكلمتوا فيه في شهر 8
-      songs: ["song1.mp3", "song2.mp3", "song3.mp3"] // أسماء ملفات الأغاني في الفولدر
+      firstTalkDate: "2025-08-15T20:00:00",
+      herSongs: ["song1.mp3", "song2.mp3", "song3.mp3"],
+      mySongs: ["mysong1.mp3", "mysong2.mp3", "mysong3.mp3"],
+      dbUrl: "https://ourspase-d7d60-default-rtdb.firebaseio.com"
     };
 
     const MESSAGES = {
@@ -321,7 +550,10 @@
       ]
     };
 
-    document.getElementById("her-title").textContent = `كل ثانية وإنتي معايا ${CONFIG.herName} ❤️`;
+    let currentRole = null;
+    let scores = { her: 0, him: 0 };
+    let pendingTaps = 0;
+    let tapSyncTimer = null;
 
     document.getElementById("password-input").addEventListener("keypress", (e) => {
       if (e.key === "Enter") checkPassword();
@@ -332,28 +564,66 @@
       const errorMsg = document.getElementById("error-msg");
       const card = document.getElementById("main-card");
 
-      if (input === CONFIG.password) {
-        document.getElementById("lock-screen").style.display = "none";
-        document.getElementById("main-content").style.display = "block";
-        document.getElementById("music-controls").style.display = "flex";
-        startMusic();
-        startCounter();
+      if (input === CONFIG.herPassword) {
+        openPage("her");
+      } else if (input === CONFIG.myPassword) {
+        openPage("him");
       } else {
-        errorMsg.textContent = "التاريخ غلط يا قمر، جربي تاني 😉";
+        errorMsg.textContent = "التاريخ غلط، جرّب تاني 😉";
         card.classList.remove("shake");
         void card.offsetWidth;
         card.classList.add("shake");
       }
     }
 
+    function openPage(role) {
+      currentRole = role;
+      document.getElementById("lock-screen").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+      document.getElementById("music-controls").style.display = "flex";
+
+      if (role === "her") {
+        document.getElementById("page-title").textContent = `كل ثانية وإنتي معايا ${CONFIG.herName} ❤️`;
+        document.getElementById("page-subtitle").textContent = "وجودك في حياتي هو أحلى حاجة حصلتلي";
+        document.getElementById("her-preset-section").style.display = "block";
+        document.getElementById("inbox-heading").textContent = "كلام كتبهولك  💌";
+        document.getElementById("write-heading").textContent = "اكتبيلي هنااا يظهرلي في صفحتي ✍️";
+        document.getElementById("reply-input").placeholder = "اكتبيلي هنا...";
+        document.getElementById("btn-tap-him").disabled = true;
+        document.getElementById("btn-tap-him").textContent = "زراره هو 💙";
+      } else {
+        document.getElementById("page-title").textContent = "منور مكانك الخاص ❤️";
+        document.getElementById("page-subtitle").textContent = "كل ثانية وإحنا سوا بتحلو أكتر";
+        document.getElementById("her-preset-section").style.display = "none";
+        document.getElementById("inbox-heading").textContent = "الكلام الحلو اللي كتبتهولك 💌";
+        document.getElementById("write-heading").textContent = "اكتب هنا   يظهرلها في صفحتها ✍️";
+        document.getElementById("reply-input").placeholder = "اكتب هنا  تظهر عندها...";
+        document.getElementById("btn-tap-her").disabled = true;
+        document.getElementById("btn-tap-her").textContent = "زرارها هي 💖";
+      }
+
+      startMusic();
+      startCounter();
+      syncAllData();
+      setInterval(syncAllData, 4000);
+    }
+
+    // مشغل الأغاني المنفصل لكل واحد فيكم
     const audio = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
     let currentSongIndex = 0;
     let isPlaying = false;
 
+    function getActiveSongs() {
+      return currentRole === "him" ? CONFIG.mySongs : CONFIG.herSongs;
+    }
+
     function playSong(index) {
-      currentSongIndex = index % CONFIG.songs.length;
-      audio.src = CONFIG.songs[currentSongIndex];
+      const list = getActiveSongs();
+      if (!list || list.length === 0) return;
+
+      currentSongIndex = index % list.length;
+      audio.src = list[currentSongIndex];
       audio.play().then(() => {
         isPlaying = true;
         musicBtn.textContent = "🔊";
@@ -362,14 +632,8 @@
       });
     }
 
-    function startMusic() {
-      playSong(0);
-    }
-
-    function nextSong() {
-      playSong(currentSongIndex + 1);
-    }
-
+    function startMusic() { playSong(0); }
+    function nextSong() { playSong(currentSongIndex + 1); }
     audio.addEventListener("ended", nextSong);
 
     musicBtn.addEventListener("click", () => {
@@ -383,19 +647,16 @@
       isPlaying = !isPlaying;
     });
 
+    // العداد المباشر
     function startCounter() {
       const startDate = new Date(CONFIG.firstTalkDate).getTime();
-
       function update() {
-        const now = Date.now();
-        const diff = Math.max(0, now - startDate);
-
+        const diff = Math.max(0, Date.now() - startDate);
         document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
         document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
         document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
         document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
       }
-
       update();
       setInterval(update, 1000);
     }
@@ -404,7 +665,6 @@
       const list = MESSAGES[type];
       const randomMsg = list[Math.floor(Math.random() * list.length)];
       const box = document.getElementById("message-box");
-
       box.style.opacity = 0;
       setTimeout(() => {
         box.textContent = randomMsg;
@@ -412,17 +672,187 @@
       }, 180);
     }
 
+    // نظام التكبيس والسكور
+    function getCleanDbUrl() {
+      return CONFIG.dbUrl.replace(/\/+$/, "");
+    }
+
+    function tapLove(targetRole) {
+      if (targetRole !== currentRole) return;
+
+      scores[currentRole] = (scores[currentRole] || 0) + 1;
+      pendingTaps += 1;
+      updateBattleUI();
+      createHeart();
+
+      clearTimeout(tapSyncTimer);
+      tapSyncTimer = setTimeout(flushTapsToServer, 350);
+    }
+
+    async function flushTapsToServer() {
+      if (pendingTaps <= 0) return;
+      const base = getCleanDbUrl();
+      if (!base.startsWith("http")) return;
+
+      const batch = pendingTaps;
+      pendingTaps = 0;
+
+      try {
+        const res = await fetch(`${base}/scores/${currentRole}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ".sv": { "increment": batch } })
+        });
+        const newServerScore = await res.json();
+        if (typeof newServerScore === "number") {
+          scores[currentRole] = newServerScore + pendingTaps;
+          updateBattleUI();
+        }
+        } catch (e) {
+        pendingTaps += batch;
+      }
+    }
+
+      function updateBattleUI() {
+      const herScore = scores.her || 0;
+      const himScore = scores.him || 0;
+      const total = herScore + himScore;
+
+      document.getElementById("score-her").textContent = herScore;
+      document.getElementById("score-him").textContent = himScore;
+
+      const herPercent = total === 0 ? 50 : Math.round((herScore / total) * 100);
+      const himPercent = 100 - herPercent;
+      document.getElementById("bar-her").style.width = herPercent + "%";
+      document.getElementById("bar-him").style.width = himPercent + "%";
+
+      const badge = document.getElementById("winner-badge");
+      if (herScore > himScore) {
+        badge.textContent = "هي كسبانة وبتحبك أكتر لحد دلوقتي 👑💖";
+      } else if (himScore > herScore) {
+        badge.textContent = "إنت كسبان وبتحبها أكتر لحد دلوقتي 👑🔥";
+      } else {
+        badge.textContent = "متعادلين في الحب بالظبط 🤝❤️";
+      }
+    }
+
+    // مزامنة الرسايل والسكور
+    async function syncAllData() {
+      const base = getCleanDbUrl();
+      if (!base.startsWith("http")) return;
+
+      try {
+        const [scoresRes, msgsRes] = await Promise.all([
+          fetch(`${base}/scores.json`),
+          fetch(`${base}/messages/${currentRole === "her" ? "toHer" : "toHim"}.json`)
+        ]);
+
+        const serverScores = await scoresRes.json();
+        if (serverScores) {
+          if (currentRole !== "her" || pendingTaps === 0) {
+            scores.her = serverScores.her || 0;
+          }
+          if (currentRole !== "him" || pendingTaps === 0) {
+            scores.him = serverScores.him || 0;
+          }
+          updateBattleUI();
+        }
+
+        const msgsData = await msgsRes.json();
+        renderInbox(msgsData);
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderInbox(data) {
+      const listEl = document.getElementById("inbox-list");
+      if (!data) {
+        listEl.innerHTML = '<div style="text-align:center; color:#ffb3c1; font-size:0.9rem;">لسه مفيش رسايل مكتوبة هنا 💌</div>';
+        return;
+      }
+
+      const entries = Object.entries(data).reverse();
+      listEl.innerHTML = entries.map(([id, item]) => `
+        <div class="inbox-item">
+          <p>${escapeHtml(item.text)}</p>
+          <div class="inbox-meta">
+            <span>${item.time || ""}</span>
+            ${currentRole === "him" ? `<button class="del-btn" onclick="deleteMsg('${id}')">مسح 🗑️</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function sendCustomMessage() {
+      const input = document.getElementById("reply-input");
+      const status = document.getElementById("send-status");
+      const btn = document.getElementById("send-btn");
+      const text = input.value.trim();
+
+      if (!text) {
+        status.textContent = "اكتب كلمة الأول عشان تتبعت ❤️";
+        return;
+      }
+
+      const base = getCleanDbUrl();
+      if (!base.startsWith("http")) {
+        status.textContent = "حط رابط فايربيز في سطر dbUrl الأول ❤️";
+        return;
+      }
+
+      const targetBox = currentRole === "her" ? "toHim" : "toHer";
+      const timeStr = new Date().toLocaleString("ar-EG", {
+        day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+      });
+
+      btn.disabled = true;
+      btn.textContent = "بيتبعت... ✨";
+
+      try {
+        const res = await fetch(`${base}/messages/${targetBox}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: text, time: timeStr })
+        });
+
+        if (res.ok) {
+          input.value = "";
+          status.textContent = "وصلت واتحفظت في الصفحة بنجاح ❤️✨";
+          for (let i = 0; i < 15; i++) setTimeout(createHeart, i * 60);
+          setTimeout(() => { status.textContent = ""; }, 3500);
+        } else {
+          status.textContent = "اتأكد من صلاحيات فايربيز (Rules) ❤️";
+        }
+      } catch (e) {
+        status.textContent = "اتأكد من الإنترنت وجرّب تاني ❤️";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال 💌";
+      }
+    }
+
+    async function deleteMsg(id) {
+      const base = getCleanDbUrl();
+      if (!base.startsWith("http")) return;
+      await fetch(`${base}/messages/toHim/${id}.json`, { method: "DELETE" });
+      syncAllData();
+    }
+
+    // توليد القلوب
     function createHeart() {
       const container = document.getElementById("hearts-container");
       const heart = document.createElement("div");
       const icons = ["❤️", "💖", "💕", "💗", "✨"];
-
       heart.className = "heart";
       heart.textContent = icons[Math.floor(Math.random() * icons.length)];
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.fontSize = (Math.random() * 18 + 14) + "px";
       heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
-
       container.appendChild(heart);
       setTimeout(() => heart.remove(), 8000);
     }
